@@ -1,6 +1,39 @@
 .output{
-    width: 500px;
-    height: 200px;
+    box-sizing: border-box;
+    width: 100px;
+    height: 50px;
     background-color: #c1ffff;
     border: 1px solid #83c1c1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 5px;
+}
+
+#answer{
+    display: flex;
+    justify-content: end;
+}
+
+.button-container{
+    box-sizing: border-box;
+    padding: 5px;
+    background-color: #83c1c1;
+    width: 100px;
+    height: 150px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.operates, .num{
+    display: flex;
+    justify-content: space-between;
+    flex-grow: 1;
+    gap: 2px;
+}
+
+button{
+    display: flex;
+    flex-grow: 1;
 }
