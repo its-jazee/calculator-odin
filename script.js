@@ -1,9 +1,10 @@
 const equation = document.querySelector('#equation');
 const answer = document.querySelector('#answer');
 const butts = document.querySelectorAll('button');
-let a = 0;
-let b = 0;
-let operator = "";
+let a = "";
+let b = "";
+let c = null;
+let result = 0;
 
 function sum(a,b){
     return a+b;
@@ -38,29 +39,64 @@ function operate(a,b,c){
 
 function identifyNum(event){
     let num = event.target.textContent;
-    if (num !== '='){
-        equation.textContent += num;
+    let isNumber = ((num >= 0) && (num <= 9));
+    let operaterPressed = false;
+
+    if (isNumber){
+        if (c === null){
+            a += num;
+        } else {
+            if (operaterPressed){
+                b = 0;
+                b = num;
+                operaterPressed = false;
+            } else {
+                b += num;                
+            }
+        }
+    } else if ((num !== '=') && !(isNumber)){
+        c = num;
+        operaterPressed = true;
+    }
+
+    if (!(num == '=') || !(num == 'x')){
+        equation.textContent += num;        
+    }
+
+    if (num == '='){
+        let result = operate(Number(a),Number(b),c)
+        equation.textContent = result;
+        console.log(`a = ${a} b = ${b} c = ${c} , ${a} ${c} ${b} = ${result}`);
+        a = Number(equation.textContent);
+        operaterPressed = false;
+        console.log(`a = ${a} b = ${b} c = ${c} , ${a} ${c} ${b} = ${result}`);
     }
 
     if (num == 'x'){
         equation.textContent = "";
         answer.textContent = "";
+        a = 0;
+        b = 0;
+        c = null;
     }
 
-    if ((num === '=')){
-        c = String(equation.textContent
-                .split("")
-                .filter(operator => {return !((operator >= 0) && (operator <= 9))}));
-        let nums = equation.textContent.split(/[\+\-\*\/]/);
-        a = Number(nums[0]);
-        b = Number(nums[1]);
 
-        answer.textContent = operate(a,b,c);
-    }
+
+    // if (num !== '='){
+    //     equation.textContent += num;
+    // }
+    // if ((num === '=')){
+    //     c = String(equation.textContent
+    //             .split("")
+    //             .filter(operator => {return !((operator >= 0) && (operator <= 9))}));
+    //     let nums = equation.textContent.split(/[\+\-\*\/]/);
+    //     a = Number(nums[0]);
+    //     b = Number(nums[1]);
+
+    //     answer.textContent = operate(a,b,c);
+    // }
 }
 
 butts.forEach(button =>{
     button.addEventListener("click", identifyNum)
 });
-
-operate(a,b,c);
