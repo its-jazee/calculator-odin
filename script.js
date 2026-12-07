@@ -42,45 +42,72 @@ function identifyNum(event){
     let isNumber = ((num >= 0) && (num <= 9));
     let operaterPressed = false;
 
+    // les see how stupid this one isisisisis heh
     if (isNumber){
-        if (c === null){
-            a += num;
-        } else {
-            if (operaterPressed){
-                b = 0;
-                b = num;
-                operaterPressed = false;
-            } else {
-                b += num;                
-            }
-        }
-    } else if ((num !== '=') && !(isNumber)){
+        equation.textContent += num;
+    } else if (num == '=') {
+        if (operaterPressed){
+        b = Number(equation.textContent);
+        } //else {
+        //     equation.textContent = operate(a,b,c);
+        //     console.log(`a = ${a} b = ${b} c = ${c} , ${a} ${c} ${b} = ${operate(a,b,c)}`);
+        //     a = Number(equation.textContent);
+        // }
+        equation.textContent = operate(a,b,c);
+        console.log(`a = ${a} b = ${b} c = ${c} , ${a} ${c} ${b} = ${operate(a,b,c)}`);
+        a = Number(equation.textContent);
+        
+    } else if ((!(isNumber)) || (num == '=')) {
+        a = Number(equation.textContent);
+        equation.textContent = "";
+    }
+
+    if ((!(isNumber)) && (num !== '=')) {
         c = num;
         operaterPressed = true;
     }
+    
 
-    if (!(num == '=') || !(num == 'x')){
-        equation.textContent += num;        
-    }
+    // bodo version 2
+    // if (isNumber){
+    //     if (c === null){
+    //         a += num;
+    //     } else {
+    //         if (operaterPressed){
+    //             b = 0;
+    //             b = num;
+    //             operaterPressed = false;
+    //         } else {
+    //             b += num;                
+    //         }
+    //     }
+    // } else if ((num !== '=') && !(isNumber)){
+    //     c = num;
+    //     operaterPressed = true;
+    // }
 
-    if (num == '='){
-        let result = operate(Number(a),Number(b),c)
-        equation.textContent = result;
-        console.log(`a = ${a} b = ${b} c = ${c} , ${a} ${c} ${b} = ${result}`);
-        a = Number(equation.textContent);
-        operaterPressed = false;
-        console.log(`a = ${a} b = ${b} c = ${c} , ${a} ${c} ${b} = ${result}`);
-    }
+    // if (!(num == '=') || !(num == 'x')){
+    //     equation.textContent += num;        
+    // }
 
-    if (num == 'x'){
-        equation.textContent = "";
-        answer.textContent = "";
-        a = 0;
-        b = 0;
-        c = null;
-    }
+    // if (num == '='){
+    //     let result = operate(Number(a),Number(b),c)
+    //     equation.textContent = result;
+    //     console.log(`a = ${a} b = ${b} c = ${c} , ${a} ${c} ${b} = ${result}`);
+    //     a = Number(equation.textContent);
+    //     operaterPressed = false;
+    //     console.log(`a = ${a} b = ${b} c = ${c} , ${a} ${c} ${b} = ${result}`);
+    // }
 
+    // if (num == 'x'){
+    //     equation.textContent = "";
+    //     answer.textContent = "";
+    //     a = 0;
+    //     b = 0;
+    //     c = null;
+    // }
 
+    // bodo version1
 
     // if (num !== '='){
     //     equation.textContent += num;
