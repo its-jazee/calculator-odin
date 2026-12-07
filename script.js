@@ -48,11 +48,11 @@ function identifyNum(event){
     } else if (num == '=') {
         if (operaterPressed){
         b = Number(equation.textContent);
-        } //else {
-        //     equation.textContent = operate(a,b,c);
-        //     console.log(`a = ${a} b = ${b} c = ${c} , ${a} ${c} ${b} = ${operate(a,b,c)}`);
-        //     a = Number(equation.textContent);
-        // }
+        } else {
+            equation.textContent = operate(a,b,c);
+            console.log(`a = ${a} b = ${b} c = ${c} , ${a} ${c} ${b} = ${operate(a,b,c)}`);
+            a = Number(equation.textContent);
+        }
         equation.textContent = operate(a,b,c);
         console.log(`a = ${a} b = ${b} c = ${c} , ${a} ${c} ${b} = ${operate(a,b,c)}`);
         a = Number(equation.textContent);
