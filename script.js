@@ -20,7 +20,11 @@ function multiply(a,b){
 }
 
 function division(a,b){
-    return a/b;
+    if (b == 0) {
+        return "Broski we dont divide things with 0";
+    } else {
+        return a/b;   
+    }
 }
 
 function operate(a,b,c){
@@ -42,8 +46,10 @@ function identifyNum(event){
     let num = event.target.textContent;
     let isNumber = ((num >= 0) && (num <= 9));
 
-    // les see how stupid this one isisisisis heh
     if (isNumber){
+        if ((equation.textContent == 0) || (/[a-zA-Z]/.test(equation.textContent))){
+            equation.textContent = "";
+        }
         equation.textContent += num;
     } else if (num == '=' ) {
         if (operaterPressed){
@@ -57,14 +63,16 @@ function identifyNum(event){
             console.log(`a = ${a} b = ${b} c = ${c} , ${a} ${c} ${b} = ${operate(a,b,c)}`);
             a = Number(equation.textContent);
         }        
-    } else if ((!(isNumber)) || (num !== '=')) {
+    } else if ((!(isNumber)) && (num !== '=') && (num !== "x")){
         a = Number(equation.textContent);
         equation.textContent = "";
         operaterPressed = true;
-    }
-
-    if ((!(isNumber)) && (num !== '=')) {
         c = num;
+    } else if (num == 'x'){
+        equation.textContent = 0;
+        a = "";
+        b = "";
+        c = null;
     }
 }
 
